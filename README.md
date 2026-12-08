@@ -2,20 +2,22 @@
 
 Decodify is a 2D Phaser 3 + TypeScript platformer starter kit for the **Decode December: Online Preliminary Hackathon** (5 hours, top 50 teams qualify for the Onsite Final).
 
-Two levels, three lives, coins, stompable enemies, springs, moving platforms, NPCs with dialogue, a level validator, and a live physics tuning panel already work out of the box. Every feature is either JSON data or a small module you can extend.
+Decodify is a six-stage platformer where you restore power to open gates and change the route ahead. The project rebuilds the two starter levels and adds four Signal Foundry stages.
 
 ## Signal Foundry
 
-Signal Foundry adds four stages after First Steps (1-1) and The Toolkit (1-2).
+Two reworked starter stages teach the movement skills you’ll use in Signal Foundry.
 
 | Stage | Environment | Route |
 | --- | --- | --- |
+| 1-1 · First Steps | Meadow | Practice jumps over a recoverable dip, then pass a walker and climb a ridge. |
+| 1-2 · The Toolkit | Dusk | Use a spring to reach the upper walkway, ride a moving platform, and climb to the exit. |
 | 1-3 · Relay Yard | Falling snow, mountain ridges, and snow-capped platforms | Restart the yard circuits to light the route to relay B and the raised exit. |
 | 1-4 · Signal Tower | Driving rain, storm clouds, and distant lightning | Switch on both sweeping beacons, then cross by shuttle or follow the service ledge lights. |
 | 1-5 · Slag Run | Glowing slag and rising embers | The first S relay releases coolant and raises a shortcut across the slag basin. The second opens the gate. |
 | 1-6 · Core Vault | A violet underground chamber with crystal walls and drifting motes | Send power from both decks to the reactor to light the extraction climb. |
 
-Touch a relay to add power to gates on the same channel. Each relay counts once per attempt. A gate opens when its required count is reached, and restarting or retrying after death resets the relays and gates. The mechanic uses the existing movement controls. The chapter is scoped to run offline without a runtime AI service. See the [integration and release plan](MASTERPLAN.md) for the build status, QA results, and submission handoff.
+Touch a relay to add power to gates on the same channel. Each relay counts once per attempt. A gate opens when its required count is reached. Restarting or retrying after death resets the relays and gates. The game uses authored levels and dialogue and runs offline without a runtime AI service.
 
 ## Prerequisites and quickstart
 
@@ -75,7 +77,7 @@ A strong non-AI game competes at full 100% weight. If you add AI, the game must 
 
 ## What is in the box
 
-- **1-1 "First Steps"** and **1-2 "The Toolkit"**, plus `_template.json` for new levels.
+- **Six playable stages**, plus `_template.json` for authoring new levels.
 - **Procedural canvas art** in `src/core/textures.ts`, plus ready-to-load PNG examples in `public/assets/`.
 - **Live tuning panel** (`~`) to adjust gravity, jump height, and acceleration during play.
 - **Level validator** (`npm run validate`) checking ragged maps, unknown legend characters, spawns inside walls, and missing goals.
