@@ -4,6 +4,14 @@ Decodify is a 2D Phaser 3 + TypeScript platformer starter kit for the **Decode D
 
 Decodify is a six-stage platformer where you restore power to open gates and change the route ahead. The project rebuilds the two starter levels and adds four Signal Foundry stages.
 
+## What we changed
+
+- **Levels and pacing.** Rebuilt First Steps and The Toolkit with safer practice jumps, new routes, and a spring and moving-platform sequence. Added Relay Yard, Signal Tower, Slag Run, and Core Vault to teach the relay mechanic and build toward a two-deck finale.
+- **Custom mechanics and hazards.** Added channel-matched relay switches and gates that can require multiple distinct switches. Foundry relays also power beacons, raise a coolant crossing, and light the extraction route. Dropper enemies telegraph their attacks before falling.
+- **Art and feedback.** Created distinct snow, storm, slag, and crystal environments. Added relay and gate visuals, activation effects, a synthesized coin chime, and sound cues for damage and level completion.
+- **Menus and HUD.** Built a two-row Level Select with clear keyboard focus and lock labels, moved hints just below the HUD, and updated the Result screen for advancing or retrying. Press `U` on Level Select to jump to any stage.
+- **Verification and offline play.** Added [relay state tests](tests/unit/relayState.test.ts) and [Foundry scenario browser tests](tests/e2e/foundry-scenarios.spec.ts) for activation and reset behavior. All stages use authored content and play without an AI service.
+
 ## Signal Foundry
 
 Two reworked starter stages teach the movement skills you’ll use in Signal Foundry.
