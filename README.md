@@ -1,157 +1,87 @@
-# Decodify: Decode December Online Preliminary Starter
+# Decodify · Signal Foundry
 
-Decodify is a 2D Phaser 3 + TypeScript platformer starter kit for the **Decode December: Online Preliminary Hackathon** (5 hours, top 50 teams qualify for the Onsite Final).
+**A six-stage platformer by JU_Token_sesh for the Decode December Online Preliminary.**
 
-Decodify is a six-stage platformer where you restore power to open gates and change the route ahead. The project rebuilds the two starter levels and adds four Signal Foundry stages.
+Restore power to open gates and change the route ahead. The two rebuilt starter stages introduce the platforming skills you’ll need in Signal Foundry, where relays light alternate paths, raise a crossing, and power the final climb.
 
-## What we changed
+**Built with Phaser 3, TypeScript, and Vite.**
 
-- **Levels and pacing.** Rebuilt First Steps and The Toolkit with safer practice jumps, new routes, and a spring and moving-platform sequence. Added Relay Yard, Signal Tower, Slag Run, and Core Vault to teach the relay mechanic and build toward a two-deck finale.
-- **Custom mechanics and hazards.** Added channel-matched relay switches and gates that can require multiple distinct switches. Foundry relays also power beacons, raise a coolant crossing, and light the extraction route. Dropper enemies telegraph their attacks before falling.
-- **Art and feedback.** Created distinct snow, storm, slag, and crystal environments. Added relay and gate visuals, activation effects, a synthesized coin chime, and sound cues for damage and level completion.
-- **Menus and HUD.** Built a two-row Level Select with clear keyboard focus and lock labels, moved hints just below the HUD, and updated the Result screen for advancing or retrying. Press `U` on Level Select to jump to any stage.
-- **Verification and offline play.** Added [relay state tests](tests/unit/relayState.test.ts) and [Foundry scenario browser tests](tests/e2e/foundry-scenarios.spec.ts) for activation and reset behavior. All stages use authored content and play without an AI service.
+## Play locally
 
-## Signal Foundry
-
-Two reworked starter stages teach the movement skills you’ll use in Signal Foundry.
-
-| Stage | Environment | Route |
-| --- | --- | --- |
-| 1-1 · First Steps | Meadow | Practice jumps over a recoverable dip, then pass a walker and climb a ridge. |
-| 1-2 · The Toolkit | Dusk | Use a spring to reach the upper walkway, ride a moving platform, and climb to the exit. |
-| 1-3 · Relay Yard | Falling snow, mountain ridges, and snow-capped platforms | Restart the yard circuits to light the route to relay B and the raised exit. |
-| 1-4 · Signal Tower | Driving rain, storm clouds, and distant lightning | Switch on both sweeping beacons, then cross by shuttle or follow the service ledge lights. |
-| 1-5 · Slag Run | Glowing slag and rising embers | The first S relay releases coolant and raises a shortcut across the slag basin. The second opens the gate. |
-| 1-6 · Core Vault | A violet underground chamber with crystal walls and drifting motes | Send power from both decks to the reactor to light the extraction climb. |
-
-Touch a relay to add power to gates on the same channel. Each relay counts once per attempt. A gate opens when its required count is reached. Restarting or retrying after death resets the relays and gates. The game uses authored levels and dialogue and runs offline without a runtime AI service.
-
-## Prerequisites and quickstart
-
-Install **Node 22.12+ LTS** before the hackathon starts (`node -v` to verify).
+Use Node.js 22.12 or later.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-On Windows PowerShell, if `npm` fails with a script execution policy error, run `npm.cmd` (or use Command Prompt or Git Bash). Open the printed URL, press Enter twice, and play.
+Open the URL printed by Vite. Press **Enter** to open Level Select, then **Enter** again to start First Steps. Progress unlocks the next stage as you play. On Windows PowerShell, use `npm.cmd` if your execution policy blocks `npm`.
 
-## Keep the name
+> **For judges:** Press **U** on Level Select to unlock all six stages. Try **1-3 Relay Yard** for the first relay puzzle or **1-5 Slag Run** to see a relay change the terrain.
 
-The game must remain named **Decodify** across the title screen, browser tab (`index.html`), this README heading, and `package.json`. Change the levels, hero, story, mechanics, art, and audio, but keep the name so judging compares every team against the same baseline.
+After dependencies are installed, the game can run locally without internet access. The levels and Keeper dialogue are authored and use no runtime AI service.
+
+## Stages
+
+| Stage | What to look for |
+| --- | --- |
+| **1-1 · First Steps** | Practice jumping over a recoverable dip, pass a walker, and climb a ridge. |
+| **1-2 · The Toolkit** | Use a spring to reach an upper walkway, ride a moving platform, and climb to the exit. |
+| **1-3 · Relay Yard** | Restore circuits in a snow-covered yard and light the route to the raised exit. |
+| **1-4 · Signal Tower** | Power both beacons and cross the storm tower by shuttle or service ledges. |
+| **1-5 · Slag Run** | The first S relay releases coolant and raises a shortcut. The second opens the gate. |
+| **1-6 · Core Vault** | Send power from both decks to light the extraction climb in the crystal vault. |
+
+## What we changed
+
+- **Level design.** Rebuilt both starter layouts with safe practice areas and a progression from basic jumps to springs and timed crossings. Added four stages that build on those skills with relay puzzles and route choices.
+- **Gameplay.** Added touch-activated relays and gates linked by channel. Each distinct switch contributes once per attempt. A gate stops blocking the player when its channel reaches the required count. Pause preserves relay progress, while a restart or retry resets it. Dropper enemies warn the player before falling.
+- **Visuals and sound.** Added snow, storm, slag, and crystal environments, readable relay states, and activation effects. Coin pickups use a short chime, with separate cues for damage and level completion.
+- **Menus and HUD.** Reworked Level Select into a two-row layout with keyboard focus and explicit lock labels. Moved level hints below the score and lives bar and updated the Result screen to make advancing or retrying clear.
 
 ## Controls
 
-| Action | Keys |
-| :--- | :--- |
-| Move | `A` / `D` or Left / Right |
-| Jump | `Space`, `W`, `Z`, or Up |
-| Pause | `Esc` or `P` |
-| Choose a stage | `←` / `→`, then `Enter` or `Space`. Use `1`–`9` to open an unlocked card directly. |
-| Confirm the Result action | `Enter` or `Space` for Next, Retry, or Level Select after the last stage |
-| Restart level | `R` |
-| Unlock all levels (Level Select) | `U` |
-| Tuning panel | `~` (backtick) |
-| Erase saved progress | `R` twice on the title screen |
+| Action | Input |
+| --- | --- |
+| Move | `A` / `D` or `←` / `→` |
+| Jump | `Space`, `W`, `Z`, or `↑` |
+| Choose a stage | `←` / `→`, then `Enter` or `Space`. Use `1`–`6` to open an unlocked stage directly. |
+| Pause or resume | `Esc` or `P` |
+| Restart or retry | `R` |
+| Return to Level Select | `Q` from Pause or `Esc` from Result |
+| Confirm the Result action | `Enter` or `Space` |
+| Unlock all stages | `U` on Level Select |
+| Open the physics tuning panel | Backtick |
+| Clear saved progress | Press `R` twice on the title screen |
 
-Touch devices get on-screen controls automatically. Gameplay uses bundled sound effects with synthesized fallbacks; adding music or a mute toggle is [Challenge 11](docs/CHALLENGES.md#challenge-11--give-it-a-voice).
+Touch devices display on-screen controls.
 
-Level Select fits all six cards in two rows, marks the focused card with a gold outline and an arrow, and names locked cards explicitly. Stage hints appear directly below the score and lives bar, leaving the bottom of the playfield clear.
+## Implementation
 
-## Asset credits
+| Area | Where to look |
+| --- | --- |
+| Stage layouts and progression | [Level JSON](src/levels/world1/) · [Stage registry](src/levels/worlds.ts) |
+| Entity registration and spawning | [Entity factories](src/content/index.ts) · [LevelManager](src/systems/LevelManager.ts) |
+| Relay state and collisions | [RelayState](src/entities/RelayState.ts) · [GameScene](src/scenes/GameScene.ts) |
+| Stage-specific environmental changes | [FoundryScenarios](src/systems/FoundryScenarios.ts) |
+| Art and audio | [Procedural textures](src/core/textures.ts) · [AudioFeedback](src/systems/AudioFeedback.ts) |
 
-Signal Foundry uses procedural foundry backgrounds, tiles, and relay sprites from the team's Art branch alongside the starter's original art. The supplied gameplay clips and their uses are listed in the audio inventory. [Audio inventory](public/audio/README.md)
+See the [level format](docs/LEVEL_FORMAT.md), [extension guide](docs/EXTENDING.md), [physics tuning guide](docs/TUNING.md), and [art and asset guide](docs/ASSETS.md) for development details.
 
-## Hackathon rules and judging
+## Verification and build
 
-- **Time and cutoff:** 5 hours. The top 50 teams qualify for the Onsite Final.
-- **AI coding assistants:** Cursor, Copilot, Claude, Codex, and similar tools are allowed. Test and understand every change you submit.
-- **Originality rule:** Copying tutorial examples from [docs/CHALLENGES.md](docs/CHALLENGES.md) (`Bouncer`, `Gem`, `npc.keeper`) unchanged only meets the minimum `R3`/`R4` baseline. High Creativity scores require original mechanics, enemies, level design, or visual identity.
-- **Deliverables:** Your GitHub repository (or project folder), a **2 to 5 minute demo or explanatory video** showing your changes and gameplay, and a short change summary in your README (plus offline AI proof if you implement the AI track; a live URL is optional).
-
-### Scoring rubric (100% Base + Up to 15% Bonus)
-
-| Criterion | Weight | What judges look for |
-| :--- | :---: | :--- |
-| Gameplay and Fun | 30% | Playable, readable, fair progression, enjoyable for a first-time player |
-| Technical Execution | 25% | Clean data-driven code, zero console errors, passes `npm run check` |
-| Creativity and Identity | 25% | Original mechanics, enemies, level ideas, art, or theme |
-| Craft and Polish | 20% | Controls, visual readability, juice, feedback, audio |
-| AI Integration (Optional Bonus) | Up to +15% | Runtime AI feature (dialogue, levels, cast) with graceful offline fallback |
-
-A strong non-AI game competes at full 100% weight. If you add AI, the game must still boot and finish with the AI gateway switched off.
-
-## What is in the box
-
-- **Six playable stages**, plus `_template.json` for authoring new levels.
-- **Procedural canvas art** in `src/core/textures.ts`, plus ready-to-load PNG examples in `public/assets/`.
-- **Live tuning panel** (`~`) to adjust gravity, jump height, and acceleration during play.
-- **Level validator** (`npm run validate`) checking ragged maps, unknown legend characters, spawns inside walls, and missing goals.
-- **Unit and E2E tests** via Vitest and Playwright (`tests/`).
-- **Optional AI seam** in `src/ai/client.ts` (`ask`, `askJson`, `askLines`, `25 s` timeout) wired through Vite's `/llm` dev proxy for FreeLLMAPI or any OpenAI-compatible `/v1` endpoint. Read [docs/AI.md](docs/AI.md) before using it.
-
-## Project map
-
-```text
-src/
-  main.ts                 Phaser config + scene list
-  types.ts                shared, Phaser-free data types
-  ai/client.ts            optional OpenAI-compatible client (unused by default)
-  config/                 game size, depth, physics tuning, themes
-  core/                   event bus, entity registry, procedural art, animations
-  content/                hero spec + custom entity registrations
-  data/legend.ts          map character -> tile kind rules
-  entities/               Player, Enemy, Walker, Coin, Npc, Goal, MovingPlatform
-  levels/                 worlds.ts + world1/*.json
-  scenes/                 Boot, Title, LevelSelect, Game, HUD, Pause, Result
-  systems/                input, save, run state, level builder
-  ui/                     Button, TuningPanel, TouchControls
-  utils/                  math, level validation
-public/
-  assets/                 custom character PNGs
-  audio/                  optional sound files (Challenge 11)
-scripts/
-  validate-levels.ts      level JSON validator
-  verify-submission.ts    one-command pre-submission check (npm run check)
-docs/                     CHALLENGES.md, CHARACTERS.md, AI.md, EXTENDING.md, LEVEL_FORMAT.md, TUNING.md, ASSETS.md, Decodify_Problem_Statement.pdf
+```bash
+npm run check
 ```
 
-## Common tasks
+The submission check verifies the game name, scans source files for hardcoded API keys, validates the levels, runs TypeScript and unit checks, and builds the production bundle in `dist/`.
 
-| I want to... | Do this |
-| :--- | :--- |
-| Draw a character | Put art in `public/assets/`, load in `PreloadScene`, point a texture key at it |
-| Change the hero's look | Draw a 256x32 sheet and point `PLAYER_SPEC.texture` at it |
-| Change how the hero moves | Subclass `Player` and return it from `createPlayer` |
-| Add an NPC | Add `"type": "npc.keeper"` in level JSON, or register a type in `src/content/index.ts` |
-| Add an enemy | Copy `Walker`, change `tick()`, register in `src/content/index.ts` |
-| Add a level | Copy `_template.json`, import and add it in `src/levels/worlds.ts` |
-| Change physics feel | Press `~` and tune live, then copy values into `src/config/physics.ts` |
-| Add sound | Follow [CHALLENGES.md](docs/CHALLENGES.md#challenge-11--give-it-a-voice) |
-| Add runtime AI (Bonus) | Follow [docs/AI.md](docs/AI.md) |
+For separate browser coverage, run `npx playwright install chromium` once, then `npm run test:e2e`. The suite includes [relay interactions](tests/e2e/relay.spec.ts) and [Foundry scenario resets](tests/e2e/foundry-scenarios.spec.ts). Use `npm run preview` to serve the production build locally after building it.
 
-## Scripts and submission check
+## Credits
 
-Run `npm run check` before submitting. It verifies that the `Decodify` name is intact, checks `src/` for hardcoded API keys, and runs `validate`, `typecheck`, `test`, and `build`.
+**JU_Token_sesh:** Oywon Islam, Md. Ahad Siddiki, Md kabir Hossain, and Md. Al-Mizan.
 
-| Command | What it does |
-| :--- | :--- |
-| `npm run dev` | Start Vite dev server with hot reload |
-| `npm run check` | Run Decodify identity check, secret scan, `validate`, `typecheck`, `test`, and `build` |
-| `npm run build` | Type-check and build static files into `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run typecheck` | Run `tsc --noEmit` |
-| `npm test` | Run Vitest unit tests |
-| `npm run test:e2e` | Run Playwright smoke test (`npx playwright install chromium` once) |
-| `npm run validate` | Validate every level JSON |
-| `npm run format` | Run Prettier across the project |
+Built on the Decodify workshop starter. Signal Foundry’s procedural environments, tiles, and relay art were created by the team alongside the original starter artwork. See the [audio inventory](public/audio/README.md) for the supplied gameplay clips and their uses.
 
-## Deploying (optional)
-
-`vite.config.ts` sets `base: './'`, so `dist/` works on Vercel, Netlify, or GitHub Pages. Never commit `.env.local` or put real provider keys in `VITE_` variables.
-
-## Note for organizers and judges
-
-Read [docs/Decodify_Problem_Statement.pdf](docs/Decodify_Problem_Statement.pdf) and [docs/CHALLENGES.md](docs/CHALLENGES.md) before kickoff. On Level Select, press **`U`** to unlock every level in a team's build immediately so you can reach custom levels in seconds.
+[Decode December problem statement and judging criteria](docs/Decodify_Problem_Statement.pdf)
